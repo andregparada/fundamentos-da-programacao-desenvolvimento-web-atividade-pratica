@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portfólio pessoal de André Parada — apresentação, formação, projetos e contato."
+    />
+    <title>Portfólio | André Parada</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header" id="top">
+      <div class="header-inner">
+        <a class="logo" href="#about" data-nav-link>André Parada</a>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menuToggle"
+          aria-expanded="false"
+          aria-controls="mainNav"
+        >
+          <span class="menu-toggle__bar" aria-hidden="true"></span>
+          <span class="menu-toggle__bar" aria-hidden="true"></span>
+          <span class="menu-toggle__bar" aria-hidden="true"></span>
+          <span class="visually-hidden">Abrir ou fechar menu</span>
+        </button>
+
+        <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
+          <ul class="main-nav__list">
+            <li><a href="#about" data-nav-link>Sobre mim</a></li>
+            <li><a href="#education" data-nav-link>Formação</a></li>
+            <li><a href="#portfolio" data-nav-link>Portfólio</a></li>
+            <li><a href="#contact" data-nav-link>Contato</a></li>
+          </ul>
+        </nav>
+
+        <button type="button" class="theme-toggle" id="themeToggle" title="Alternar tema">
+          <span class="theme-toggle__label" data-theme-label>Tema escuro</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="site-main" id="main-content">
+      <section id="about" class="panel panel--about" tabindex="-1">
+        <h1>Sobre mim</h1>
+        <p class="lead">
+          Desenvolvedor full-stack em formação, estudante de Ciência da Computação e
+          professor formado em música. Busco unir lógica, criatividade e organização
+          para construir soluções bem estruturadas e de fácil manutenção.
+        </p>
+
+        <h2>Minha carreira</h2>
+        <p>
+          Moro no Rio de Janeiro e venho direcionando minha carreira para o desenvolvimento
+          com JavaScript e TypeScript, atuando tanto no backend quanto no frontend. Tenho experiência
+          com Node.js, React, APIs REST e modelagem de dados, e valorizo o entendimento
+          dos fundamentos por trás das tecnologias que utilizo.
+        </p>
+
+        <h2>Hobbies</h2>
+        <ul class="tag-list">
+          <li>Ver filmes e séries</li>
+          <li>Cozinhar</li>
+          <li>Tocar violão</li>
+          <li>Ler livros</li>
+        </ul>
+      </section>
+
+      <section id="education" class="panel panel--education" tabindex="-1" hidden>
+        <h1>Formação</h1>
+        <article class="card">
+          <h2>Formação mais recente</h2>
+          <p>
+            <strong>Graduando em Ciência da Computação</strong>
+          </p>
+        </article>
+        <article class="card">
+          <h2>Cursos e certificações</h2>
+          <ul>
+            <li>Formação em Node.js - Rocketseat Ignite</li>
+            <li>Desenvolvimento full-stack com JavaScript (Node.js e React) - Rocketseat Explorer</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h2>Idiomas</h2>
+          <ul>
+            <li>Inglês — avançado</li>
+            <li>Espanhol — básico</li>
+          </ul>
+        </article>
+      </section>
+
+      <section id="portfolio" class="panel panel--portfolio" tabindex="-1" hidden>
+        <h1>Portfólio</h1>
+        <p class="lead">
+          Alguns dos meus projetos e estudos práticos. Aqui estão repositórios que
+          refletem minha evolução no desenvolvimento full-stack.
+        </p>
+        <ul class="project-list">
+          <li>
+            <a href="https://github.com/andregparada/find-a-friend" target="_blank" rel="noopener noreferrer"
+              >Find a Friend — API para adoção de pets</a
+            >
+            <span class="project-list__meta">Node.js, Fastify, Prisma e testes automatizados</span>
+          </li>
+          <li>
+            <a href="https://github.com/andregparada/food_explorer_frontend" target="_blank" rel="noopener noreferrer"
+              >Food Explorer — Frontend para aplicação de cardápio</a
+            >
+            <span class="project-list__meta">React, styled-components e Axios</span>
+          </li>
+          <li>
+            <a href="https://github.com/andregparada/cookbook" target="_blank" rel="noopener noreferrer"
+              >Cookbook — projeto em desenvolvimento</a
+            >
+            <span class="project-list__meta">NestJS, DDD e testes automatizados</span>
+          </li>
+        </ul>
+      </section>
+
+      <section id="contact" class="panel panel--contact" tabindex="-1" hidden>
+        <h1>Contato</h1>
+        <p class="lead">
+          Envie uma mensagem. Estou aberto a oportunidades de trabalho, colaborações em projetos ou
+          apenas para conversar sobre tecnologia e desenvolvimento.
+        </p>
+
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="field">
+            <label for="contactName">Nome</label>
+            <input type="text" id="contactName" name="name" autocomplete="name" />
+            <p class="field__error" id="errorName" role="alert" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="contactEmail">E-mail</label>
+            <input type="email" id="contactEmail" name="email" autocomplete="email" />
+            <p class="field__error" id="errorEmail" role="alert" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="contactMessage">Mensagem</label>
+            <textarea id="contactMessage" name="message" rows="5"></textarea>
+            <p class="field__error" id="errorMessage" role="alert" aria-live="polite"></p>
+          </div>
+          <button type="submit" class="btn btn--primary">Enviar mensagem</button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Portfólio acadêmico — HTML, CSS e JavaScript puros.</p>
+    </footer>
+
+    <div
+      class="modal-backdrop"
+      id="modalBackdrop"
+      hidden
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+      aria-describedby="modalMessage"
+    >
+      <div class="modal">
+        <h2 id="modalTitle" class="modal__title">Aviso</h2>
+        <p id="modalMessage" class="modal__message"></p>
+        <button type="button" class="btn btn--primary" id="modalClose">OK</button>
+      </div>
+    </div>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
