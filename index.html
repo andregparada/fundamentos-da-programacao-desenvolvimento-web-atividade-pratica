@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <!-- Cabeçalho fora do <main>: landmark de navegação independente do conteúdo rolável -->
     <header class="site-header" id="top">
       <div class="header-inner">
         <a class="logo" href="#about" data-nav-link>André Parada</a>
@@ -42,7 +43,9 @@
       </div>
     </header>
 
+    <!-- Uma seção visível por vez: visibilidade alternada em script.js conforme o hash -->
     <main class="site-main" id="main-content">
+      <!-- tabindex="-1" nas seções: permite focus() via script sem incluir o bloco na ordem do Tab -->
       <section id="about" class="panel panel--about" tabindex="-1">
         <h1>Sobre mim</h1>
         <p class="lead">
@@ -127,6 +130,7 @@
           apenas para conversar sobre tecnologia e desenvolvimento.
         </p>
 
+        <!-- novalidate: validação nativa desligada para mensagens e fluxo controlados só em JS -->
         <form class="contact-form" id="contactForm" novalidate>
           <div class="field">
             <label for="contactName">Nome</label>
@@ -149,9 +153,10 @@
     </main>
 
     <footer class="site-footer">
-      <p>Portfólio acadêmico — HTML, CSS e JavaScript puros.</p>
+      <p>Portfólio acadêmico</p>
     </footer>
 
+    <!-- Diálogo no fim do body: sobreposição acima do header fixo sem hacks de z-index no main -->
     <div
       class="modal-backdrop"
       id="modalBackdrop"

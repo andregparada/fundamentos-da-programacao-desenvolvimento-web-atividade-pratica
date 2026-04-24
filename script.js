@@ -1,3 +1,4 @@
+/* IIFE: escopo isolado — evita poluir o global e permite minificar sem colisão de nomes */
 (function () {
   "use strict";
 
@@ -36,6 +37,7 @@
       /* armazenamento pode falhar em modo privado */
     }
     if (themeLabel) {
+      /* Rótulo indica o tema para o qual o clique vai alternar, não o tema atual */
       themeLabel.textContent = theme === "dark" ? "Tema claro" : "Tema escuro";
     }
   }
@@ -66,6 +68,7 @@
 
   function sectionFromHash() {
     const raw = (window.location.hash || DEFAULT_HASH).replace(/^#/, "").toLowerCase();
+    /* Hash manual ou link quebrado: cai na primeira seção; syncHashWithView corrige a URL */
     if (SECTION_IDS.indexOf(raw) === -1) {
       return "about";
     }
@@ -101,6 +104,7 @@
     });
 
     closeMobileMenu();
+    /* Troca de painel não recarrega a página; o scroll antigo faria “pular” no meio do vazio */
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -111,6 +115,7 @@
     const id = sectionFromHash();
     const expected = "#" + id;
     if (window.location.hash !== expected && window.location.hash !== "") {
+      /* replaceState não empilha entrada no histórico (diferente de atribuir location.hash) */
       if (history.replaceState) {
         history.replaceState(null, "", expected);
       } else {
@@ -141,6 +146,7 @@
     modalTitle.textContent = title;
     modalMessage.textContent = message;
     modalBackdrop.hidden = false;
+    /* Foco no botão: próximo Tab fica preso no diálogo de forma previsível */
     modalClose.focus();
   }
 
@@ -207,6 +213,7 @@
       });
     }
 
+    /* Um único listener no documento substitui “clique fora” em qualquer canto da página */
     doc.addEventListener("click", function (ev) {
       if (!mainNav || !mainNav.classList.contains("is-open")) return;
       if (mainNav.contains(ev.target) || menuToggle.contains(ev.target)) return;
@@ -217,6 +224,7 @@
 
     navLinks.forEach(function (link) {
       link.addEventListener("click", function () {
+        /* Deixa o navegador atualizar o hash antes de fechar o drawer (mobile) */
         window.setTimeout(closeMobileMenu, 0);
       });
     });
@@ -226,6 +234,7 @@
     }
     if (modalBackdrop) {
       modalBackdrop.addEventListener("click", function (ev) {
+        /* Só o clique no véu escuro fecha; cliques dentro do .modal não propagam como “fundo” */
         if (ev.target === modalBackdrop) {
           closeModal();
         }

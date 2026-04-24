@@ -1,9 +1,12 @@
+/* Tokens de cor e espaço: temas em html[data-theme] sobrescrevem apenas variáveis */
 :root {
+  /* Ajuda inputs nativos (data, cor) a acompanharem o tema sem CSS extra */
   color-scheme: light dark;
   --font-sans: "Segoe UI", system-ui, sans-serif;
   --font-display: Georgia, "Times New Roman", serif;
   --radius: 10px;
   --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  /* Altura do header fixo: manter alinhada com .site-header + padding-top do body */
   --header-h: 64px;
 }
 
@@ -71,6 +74,7 @@ body {
   top: 0;
   left: 0;
   right: 0;
+  /* Abaixo do modal (200): backdrop cobre a página inteira inclusive o topo */
   z-index: 100;
   background: var(--header-bg);
   backdrop-filter: blur(10px);
@@ -290,6 +294,7 @@ body {
   outline-offset: 1px;
 }
 
+/* Altura mínima evita salto de layout quando o JS limpa ou preenche o texto de erro */
 .field__error {
   min-height: 1.25rem;
   margin: 0.35rem 0 0;
@@ -341,6 +346,7 @@ body {
   background: rgba(15, 23, 42, 0.55);
 }
 
+/* [hidden] força display:none com especificidade suficiente sobre o flex do backdrop */
 .modal-backdrop[hidden] {
   display: none;
 }
@@ -370,6 +376,10 @@ body {
     display: flex;
   }
 
+  /*
+   * Painel recolhido com max-height + opacity: animável; display:none não transiciona.
+   * pointer-events:none impede cliques fantasma quando o menu está fechado.
+   */
   .main-nav {
     position: absolute;
     top: var(--header-h);
